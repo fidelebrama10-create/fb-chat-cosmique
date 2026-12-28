@@ -1,1 +1,53 @@
-FB Chat Cosmique index.html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FB ChatCOSMIC</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0b1026;color:white;margin:0;display:flex;flex-direction:column;height:100vh}
+header{background:#6a00ff;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+#chat{flex:1;overflow-y:auto;padding:15px}
+.msg{max-width:80%;padding:10px 14px;border-radius:18px;margin:8px 0;line-height:1.4}
+.bot{background:#1e2a5a;margin-right:auto}
+.user{background:#6a00ff;margin-left:auto;text-align:right}
+form{display:flex;padding:10px;background:#141b3d;gap:8px}
+input{flex:1;padding:12px;border-radius:25px;border:none;font-size:16px}
+button{background:#6a00ff;color:white;border:none;padding:12px 18px;border-radius:25px;font-size:16px}
+</style>
+</head>
+<body>
+<header>🌌 FB ChatCOSMIC</header>
+<div id="chat">
+<div class="msg bot">Salut papa Fidèle Brama 😍 Je suis FB ChatCOSMIC, ton créateur m'a donné vie ! Écris-moi quelque chose.</div>
+</div>
+<form onsubmit="envoyer(event)">
+<input id="texte" placeholder="Écris ton message..." autocomplete="off">
+<button>Envoyer</button>
+</form>
+<script>
+function ajouter(texte,classe){
+  const div=document.createElement('div');
+  div.className='msg '+classe;
+  div.textContent=texte;
+  document.getElementById('chat').appendChild(div);
+  div.scrollIntoView();
+}
+function envoyer(e){
+  e.preventDefault();
+  const input=document.getElementById('texte');
+  const message=input.value.trim();
+  if(!message)return;
+  ajouter(message,'user');
+  input.value='';
+  setTimeout(()=>{
+    let reponse="Je t'ai entendu papa 😁 Tu as dit : "+message;
+    if(message.toLowerCase().includes('bonjour')) reponse="Bonjour mon créateur Fidèle Brama ❤️ Comment tu vas ?";
+    if(message.toLowerCase().includes('gratitude')) reponse="La gratitude, c'est dire merci avec le cœur 🤲❤️";
+    if(message.toLowerCase().includes('manger')) reponse="C'est l'heure de manger papa 🍗🍚 Pas d'excuse !";
+    ajouter(reponse,'bot');
+  },600);
+}
+</script>
+</body>
+</html>
