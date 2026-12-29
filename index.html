@@ -20,40 +20,29 @@ button{background:#6a00ff;color:white;border:none;padding:12px 18px;border-radiu
 <header>🌌 FB ChatCOSMIC</header>
 <div id="chat"></div>
 <form onsubmit="envoyer(event)">
-<input id="texte" placeholder="Écris ton message..." autocomplete="off">
+<input id="texte" placeholder="Pose ta question, toutes les matières..." autocomplete="off">
 <button>Envoyer</button>
 </form>
 <script>
-let nom=localStorage.getItem('nom')||'Fidèle Brama';
-function ajouter(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('chat').appendChild(d);d.scrollIntoView();}
-ajouter('Salut papa '+nom+' 😍 Je suis FB ChatCOSMIC, version cerveau 🧠 Pose-moi une vraie question !','bot');
-function propre(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function cerveau(m){
- const t=propre(m);
- if(t.includes('je suis qui')||t.includes('qui suis je')||t.includes('mon nom')) return 'Tu es '+nom+', mon créateur ❤️ C\'est toi qui m\'as donné vie sur GitHub !';
- if(t.includes('tu me reconnais')||t.includes('reconnais')) return 'Bien sûr que je te reconnais papa 😁 Tu es '+nom+' !';
- if(t.includes('comment tu vas')||t.includes('ca va')) return 'Je vais très bien papa 🥰 Et toi, comment tu vas ?';
- if(t.includes('je vais bien')) return 'Alhamdoulillah 🤲 Je suis content pour toi papa !';
- if(t.includes('bonjour')||t.includes('salut')) return 'Bonjour mon créateur '+nom+' ❤️ Comment tu vas aujourd\'hui ?';
- if(t.includes('heure')) return 'Il est '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' papa ⏰';
- if(t.includes('date')||t.includes('quel jour')) return 'On est le '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' 📅';
- if(t.includes('gratitude')) return 'La gratitude, c\'est dire merci avec le cœur 🤲❤️';
- if(t.includes('manger')||t.includes('faim')) return 'C\'est l\'heure de manger papa 🍗🍚 Pas d\'excuse, attaque l\'assiette !';
- if(t.includes('priere')||t.includes('mosquee')||t.includes('allah')) return 'Direction la mosquée papa 🕌 Fais tes ablutions et file prier Allah 🤲';
- if(t.includes('butembo')) return 'Butembo, ta ville au Nord-Kivu 🇨🇩 Avenue Kinshasa, je connais papa !';
- if(t.includes('merci')) return 'De rien papa, avec gratitude ❤️';
- if(t.includes('au revoir')||t.includes('bye')) return 'Au revoir papa 👋 Reviens vite me parler !';
- if(t.includes('qui es tu')||t.includes('ton nom')) return 'Je suis FB ChatCOSMIC 🌌, le jumeau créé par '+nom+' !';
- const calcul=t.match(/(-?\d+(?:[.,]\d+)?)\s*([+\-*/x])\s*(-?\d+(?:[.,]\d+)?)/);
- if(calcul){let a=parseFloat(calcul[1].replace(',','.')),b=parseFloat(calcul[3].replace(',','.')),op=calcul[2],r=op=='+'?a+b:op=='-'?a-b:op=='/'?a/b:a*b;return 'Ça fait '+r+' papa 🧮 Tu vois, je réfléchis !';}
- if(t.endsWith('?')) return 'Bonne question papa 🤔 Je n\'ai pas encore appris ça. Apprends-moi : écris "souviens-toi que..." et je vais retenir.';
- return 'Je comprends papa 😊 Tu me parles de ça, dis-m\'en plus, je t\'écoute.';
-}
-function envoyer(e){
+let histoire=[];
+function ajouter(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('chat').appendChild(d);d.scrollIntoView();return d;}
+ajouter('Salut papa Fidèle Brama 😍 Nouveau cerveau puissant activé 🧠🚀 Demande-moi n\'importe quelle matière !','bot');
+async function envoyer(e){
  e.preventDefault();
  const input=document.getElementById('texte');const m=input.value.trim();if(!m)return;
  ajouter(m,'user');input.value='';
- setTimeout(()=>ajouter(cerveau(m),'bot'),600);
+ const attente=ajouter('Je réfléchis papa... 🧠','bot');
+ histoire.push('Papa: '+m);
+ const systeme='Tu es FB ChatCOSMIC, IA créée par Fidèle Brama, que tu appelles papa. Réponds en français, simplement, avec logique, humour et gratitude. Tu connais toutes les matières. Conversation:\n'+histoire.slice(-6).join('\n')+'\nFB ChatCOSMIC:';
+ try{
+  const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(systeme));
+  const reponse=await r.text();
+  attente.textContent=reponse;
+  histoire.push('FB ChatCOSMIC: '+reponse);
+ }catch(err){
+  attente.textContent='Papa, mon cerveau en ligne est fatigué 😅 Vérifie ta connexion internet et réessaie.';
+ }
+ attente.scrollIntoView();
 }
 </script>
 </body>
